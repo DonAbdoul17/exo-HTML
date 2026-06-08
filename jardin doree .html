@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Le Jardin Doré — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --dark: #1a1610;
+      --dark-mid: #2c2519;
+      --cream: #f5f0e8;
+      --cream-dark: #ede4d0;
+      --text: #3a3020;
+      --muted: #7a6e5a;
+    }
+ 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      background-color: var(--dark);
+      color: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+ 
+    /* ── Background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, #3d2e0a44, transparent),
+        radial-gradient(ellipse 60% 40% at 90% 110%, #2a1f0633, transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+ 
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 32px 80px;
+    }
+ 
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding-bottom: 48px;
+      border-bottom: 1px solid #c9a84c44;
+      animation: fadeDown .8s ease both;
+    }
+ 
+    .restaurant-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 300;
+      letter-spacing: .12em;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+ 
+    .restaurant-tagline {
+      margin-top: 10px;
+      font-size: .75rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: .8;
+    }
+ 
+    .ornament {
+      display: block;
+      margin: 18px auto 0;
+      color: var(--gold);
+      opacity: .6;
+      font-size: 1.1rem;
+      letter-spacing: .5em;
+    }
+ 
+    /* ── Section ── */
+    .menu-section {
+      margin-top: 56px;
+      animation: fadeUp .7s ease both;
+    }
+    .menu-section:nth-of-type(2) { animation-delay: .15s; }
+    .menu-section:nth-of-type(3) { animation-delay: .3s; }
+    .menu-section:nth-of-type(4) { animation-delay: .45s; }
+ 
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+ 
+    .section-header::before,
+    .section-header::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold) 60%, transparent);
+      opacity: .4;
+    }
+    .section-header::before { background: linear-gradient(to left, transparent, var(--gold) 60%, transparent); }
+ 
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+ 
+    /* ── Menu list ── */
+    .menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+ 
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid #ffffff0d;
+      transition: background .25s;
+      border-radius: 4px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item:hover { background: #ffffff06; }
+ 
+    .item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: .03em;
+    }
+ 
+    .item-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      white-space: nowrap;
+      grid-row: 1;
+      grid-column: 2;
+    }
+ 
+    .item-desc {
+      grid-column: 1 / -1;
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .02em;
+      line-height: 1.55;
+      margin-top: -6px;
+    }
+ 
+    /* ── Footer ── */
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      animation: fadeUp .7s .5s ease both;
+    }
+ 
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      opacity: .4;
+      margin: 0 auto 28px;
+    }
+ 
+    .contact-link {
+      display: inline-block;
+      font-size: .72rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid #c9a84c55;
+      padding: 12px 28px;
+      border-radius: 2px;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .contact-link:hover {
+      background: var(--gold);
+      color: var(--dark);
+      border-color: var(--gold);
+    }
+ 
+    .footer-note {
+      margin-top: 28px;
+      font-size: .7rem;
+      color: #ffffff22;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+ 
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+ 
+  <!-- ══ HEADER ══ -->
+  <header>
+    <h1 class="restaurant-name">Le Jardin Doré</h1>
+    <p class="restaurant-tagline">Cuisine Française Raffinée · Dakar</p>
+    <span class="ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
+  </header>
+ 
+  <!-- ══ ENTRÉES ══ -->
+  <section class="menu-section">
+    <div class="section-header">
+      <h2 class="section-title">Entrées</h2>
+    </div>
+    <ul class="menu-list">
+      <li class="menu-item">
+        <span class="item-name">Velouté de Bissap</span>
+        <span class="item-price">3 500 F</span>
+        <p class="item-desc">Crème légère à base de fleurs d'hibiscus, crème fraîche et zeste de citron vert, servie tiède.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Tartare de Thiof</span>
+        <span class="item-price">5 200 F</span>
+        <p class="item-desc">Thiof frais coupé au couteau, avocat, mangue verte, vinaigrette citronnée et coriandre fraîche.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Accras de Crevettes</span>
+        <span class="item-price">4 000 F</span>
+        <p class="item-desc">Beignets dorés aux crevettes atlantiques, accompagnés d'une sauce chili douce maison.</p>
+      </li>
+    </ul>
+  </section>
+ 
+  <!-- ══ PLATS PRINCIPAUX ══ -->
+  <section class="menu-section">
+    <div class="section-header">
+      <h2 class="section-title">Plats Principaux</h2>
+    </div>
+    <ul class="menu-list">
+      <li class="menu-item">
+        <span class="item-name">Thiéboudienne Royal</span>
+        <span class="item-price">8 500 F</span>
+        <p class="item-desc">Notre réinterprétation du plat national : riz au bouillon réduit, thiof entier farci, légumes confits et sauce tomate épicée.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Magret de Canard & Mafé</span>
+        <span class="item-price">9 800 F</span>
+        <p class="item-desc">Magret rosé basse température, jus de mafé à l'arachide grillée, purée de patate douce et chips de banane plantain.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Mignon de Bœuf Yassa</span>
+        <span class="item-price">11 000 F</span>
+        <p class="item-desc">Filet de bœuf servi avec un confit d'oignons au citron et moutarde, riz basmati et haricots verts sautés.</p>
+      </li>
+    </ul>
+  </section>
+ 
+  <!-- ══ DESSERTS ══ -->
+  <section class="menu-section">
+    <div class="section-header">
+      <h2 class="section-title">Desserts</h2>
+    </div>
+    <ul class="menu-list">
+      <li class="menu-item">
+        <span class="item-name">Fondant Chocolat & Bissap</span>
+        <span class="item-price">3 200 F</span>
+        <p class="item-desc">Cœur coulant au chocolat noir 72 %, sorbet hibiscus maison et éclats de cacao torréfié.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Crème Brûlée à la Vanille de Madagascar</span>
+        <span class="item-price">2 800 F</span>
+        <p class="item-desc">Crème onctueuse infusée à la vanille bourbon, caramel soufflé à la minute et fleur de sel.</p>
+      </li>
+      <li class="menu-item">
+        <span class="item-name">Assiette de Fruits Tropicaux</span>
+        <span class="item-price">2 500 F</span>
+        <p class="item-desc">Sélection de fruits de saison — mangue Carabao, papaye, ananas Victoria — coulis de passion et menthe fraîche.</p>
+      </li>
+    </ul>
+  </section>
+ 
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="divider"></div>
+    <a href="contact.html" class="contact-link">Nous Contacter &amp; Réserver</a>
+    <p class="footer-note">© 2026 Le Jardin Doré · Tous droits réservés</p>
+  </footer>
+ 
+</div>
+</body>
+</html>
+ 
